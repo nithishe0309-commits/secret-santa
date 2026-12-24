@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secret Santa surprise</title>
+<meta name="claude:search" content="A Secret Santa surprise page. A gift box wiggles, then opens with confetti and a festive message. Tap to replay.">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#10305a;color:#fff;font-family:'Mountains of Christmas',cursive;display:grid;place-items:center;overflow:hidden;text-align:center}
+button{all:unset;cursor:pointer;display:block;margin:0 auto;width:200px;height:200px;position:relative}
+button:focus-visible{outline:3px solid #ffd76a}
+.box,.lid{position:absolute;background:linear-gradient(90deg,#c8263c 42%,#ffd76a 42% 58%,#c8263c 58%)}
+.box{left:20px;bottom:0;width:160px;height:120px;border-radius:0 0 10px 10px}
+.lid{left:8px;top:48px;width:184px;height:36px;border-radius:8px;transition:transform .7s cubic-bezier(.3,1.6,.5,1);z-index:1}
+.lid:before{content:"🎀";position:absolute;top:-48px;left:66px;font-size:52px}
+.hat{position:absolute;left:55px;top:90px;font-size:80px;opacity:0;transition:.7s .15s}
+.open .lid{transform:translate(-50px,-60px) rotate(-30deg)}
+.open .hat{opacity:1;transform:translateY(-75px)}
+button:not(.open){animation:wig 1s infinite}
+@keyframes wig{20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(0)}}
+h1{font-size:2.6rem;margin:24px 16px 8px;opacity:0;transition:.6s .4s}
+p{font-size:1.5rem;margin:0 16px;opacity:0;transition:.6s .8s}
+.open~h1,.open~p{opacity:1}
+i{position:fixed;top:-20px;font-style:normal;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){button:not(.open){animation:none}i{display:none}}
+</style></head><body><main>
+<button aria-label="Open the gift"><span class="hat">🎅</span><span class="lid"></span><span class="box"></span></button>
+<h1>Ho ho ho!</h1><p>Your Secret Santa has a surprise for you 🎁</p></main>
+<script>
+const b=document.querySelector('button');
+function open(){b.classList.add('open');for(let n=0;n<60;n++){const e=document.createElement('i');e.textContent=['❄️','🎄','⭐','🍬','❄️'][n%5];e.style.left=Math.random()*100+'vw';e.style.animationDuration=3+Math.random()*3+'s';e.style.animationDelay=Math.random()*1.5+'s';document.body.append(e);e.onanimationend=()=>e.remove()}}
+b.onclick=()=>{b.classList.remove('open');setTimeout(open,500)};
+setTimeout(open,1800);
+</script></body></html>
